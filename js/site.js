@@ -5,6 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var money = function (n) { return cfg.currency + Number(n).toLocaleString("en-US"); };
+  var price = function (p, n) { return (p.from ? "From " : "") + money(n); };
   var byId = function (id) { return products.filter(function (p) { return p.id === id; })[0]; };
 
   /* ---------- WhatsApp, Facebook and contact details ---------- */
@@ -16,17 +17,43 @@
   }
   $$("[data-wa]").forEach(function (a) { a.href = waLink(a.getAttribute("data-wa")); });
   if (cfg.facebookUrl) $$("[data-fb]").forEach(function (a) { a.href = cfg.facebookUrl; });
+  var intl = function (n) { n = String(n).replace(/\D/g, ""); return "+" + (n.charAt(0) === "0" ? "234" + n.slice(1) : n); };
+  var details = {
+    whatsapp: waNumber && [["https://wa.me/" + waNumber, /^234\d{10}$/.test(waNumber) ? waNumber.replace(/^234(\d{3})(\d{3})(\d{4})$/, "0$1 $2 $3") : "+" + waNumber]],
+    phone: cfg.phone && [["tel:" + intl(cfg.phone), cfg.phone]],
+    email: (cfg.emails || []).map(function (e) { return ["mailto:" + e, e]; }),
+    hours: cfg.hours && [["", cfg.hours]]
+  };
   $$("[data-detail]").forEach(function (el) {
-    var key = el.getAttribute("data-detail"), v = key === "whatsapp" ? (waNumber ? "+" + waNumber : "") : cfg[key];
-    if (!v) { el.classList.add("pending"); return; }
-    if (key === "phone" || key === "email") {
-      var a = document.createElement("a");
-      a.href = (key === "phone" ? "tel:" + v.replace(/[^\d+]/g, "") : "mailto:" + v);
-      a.textContent = v; el.textContent = ""; el.appendChild(a);
-    } else el.textContent = v;
+    var list = details[el.getAttribute("data-detail")];
+    if (!list || !list.length) { el.classList.add("pending"); return; }
+    el.innerHTML = list.map(function (d) { return d[0] ? '<a href="' + esc(d[0]) + '">' + esc(d[1]) + "</a>" : esc(d[1]); }).join("<br>");
   });
-  if (cfg.samplePrices) $$("[data-sample]").forEach(function (el) { el.hidden = false; });
+  $$("[data-contact-name]").forEach(function (el) { el.textContent = cfg.contactName ? " (" + cfg.contactName + ")" : ""; });
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Branches and universities ---------- */
+  var q = function (b) { return encodeURIComponent(b.map || b.address); };
+  $$("[data-branches]").forEach(function (el) {
+    var maps = el.getAttribute("data-branches") === "maps";
+    el.innerHTML = (cfg.branches || []).map(function (b) {
+      return "<li><strong>" + esc(b.name) + "</strong><p>" + esc(b.address) + "</p>" + (maps ?
+        '<iframe title="Google map of the ' + esc(b.name) + ' branch" src="https://www.google.com/maps?' + (b.googleListing ? "cid=" + esc(b.googleListing) : "q=" + q(b) + "&z=15") + '&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+        '<a href="https://www.google.com/maps' + (b.googleListing ? "?cid=" + esc(b.googleListing) : "/dir/?api=1&destination=" + q(b)) + '" target="_blank" rel="noopener">Get directions<span class="vh"> to ' + esc(b.name) + "</span></a>" : "") + "</li>";
+    }).join("");
+  });
+  var unis = $("#universities");
+  if (unis && (cfg.universities || []).length) {
+    unis.innerHTML = cfg.universities.map(function (u) { return "<li>" + esc(u) + "</li>"; }).join("");
+    unis.hidden = false;
+  }
+
+  var credits = $("#credits");
+  if (credits) credits.innerHTML = products.filter(function (p) { return p.credit; }).map(function (p) {
+    var file = p.image.split("/thumb/")[1].split("/")[2], lic = p.credit[1], m = lic.match(/^CC (BY(?:-SA)?) ([\d.]+)$/);
+    var licUrl = m ? "https://creativecommons.org/licenses/" + m[1].toLowerCase() + "/" + m[2] + "/" : "https://creativecommons.org/publicdomain/zero/1.0/";
+    return "<li><strong>" + esc(p.name) + '</strong><p>Photo by ' + esc(p.credit[0]) + ', <a href="https://commons.wikimedia.org/wiki/File:' + esc(file) + '">Wikimedia Commons</a>, <a href="' + licUrl + '">' + esc(lic) + "</a>" + (p.crop ? ", cropped" : "") + "</p></li>";
+  }).join("");
 
   /* ---------- Mobile menu ---------- */
   var burger = $(".burger"), nav = $("#nav");
@@ -48,6 +75,8 @@
   }
   function save(c) { memory = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} refresh(); }
   function lines() { var c = read(); return Object.keys(c).map(function (id) { return { p: byId(id), q: c[id] }; }); }
+  // True when a price in the cart may change: "from" prices and samples.
+  function notFinal(ls) { return ls.some(function (l) { return l.p.from || l.p.sample; }); }
   function total() { return lines().reduce(function (s, l) { return s + l.p.price * l.q; }, 0); }
 
   function stepper(p, q) {
@@ -61,7 +90,7 @@
   }
   function card(p) {
     return '<li class="product"><div class="tile t-' + p.category + '">' + art(p) + '</div><h3>' + esc(p.name) + '</h3><p>' + esc(p.detail) +
-      '</p><div class="buy"><strong>' + money(p.price) + '</strong><div data-action="' + p.id + '">' + action(p) + "</div></div></li>";
+      '</p><div class="buy"><strong>' + price(p, p.price) + (p.sample ? "<small>Sample price</small>" : "") + '</strong><div data-action="' + p.id + '">' + action(p) + "</div></div></li>";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-add],[data-step],[data-remove]"); if (!b) return;
@@ -131,9 +160,10 @@
     var ls = lines();
     $("#cart-full").hidden = !ls.length; $("#cart-empty").hidden = !!ls.length;
     box.innerHTML = ls.map(function (l) {
-      return '<li><div class="tile t-' + l.p.category + '">' + art(l.p) + '</div><div class="what"><h3>' + esc(l.p.name) + "</h3><p>" + money(l.p.price) + ' each</p><button type="button" class="link" data-remove="' + l.p.id + '" aria-label="Remove ' + esc(l.p.name) + '">Remove</button></div>' + stepper(l.p, l.q) + "<strong>" + money(l.p.price * l.q) + "</strong></li>";
+      return '<li><div class="tile t-' + l.p.category + '">' + art(l.p) + '</div><div class="what"><h3>' + esc(l.p.name) + "</h3><p>" + price(l.p, l.p.price) + " each" + (l.p.sample ? " (sample price)" : "") + '</p><button type="button" class="link" data-remove="' + l.p.id + '" aria-label="Remove ' + esc(l.p.name) + '">Remove</button></div>' + stepper(l.p, l.q) + "<strong>" + price(l.p, l.p.price * l.q) + "</strong></li>";
     }).join("");
-    $("#cart-total").textContent = money(total());
+    $("#cart-total").textContent = (notFinal(ls) ? "From " : "") + money(total());
+    $("#cart-note").hidden = !notFinal(ls);
   }
   var checkout = $("#checkout");
   if (checkout) {
@@ -146,8 +176,8 @@
     checkout.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = checkout.elements, m = ["Hello Super Global Consult (SGC), I would like to place this order:", ""];
-      lines().forEach(function (l, i) { m.push((i + 1) + ". " + l.p.name + " x " + l.q + " = " + money(l.p.price * l.q)); });
-      m.push("", "*Total: " + money(total()) + "*", "", "Name: " + f.name.value.trim(), "Collection: " + f.method.value);
+      lines().forEach(function (l, i) { m.push((i + 1) + ". " + l.p.name + " x " + l.q + " = " + (l.p.from ? "from " : "") + money(l.p.price * l.q) + (l.p.sample ? " (sample price)" : "")); });
+      m.push("", "*Total: " + (notFinal(lines()) ? "from " + money(total()) + ", final price to be confirmed" : money(total())) + "*", "", "Name: " + f.name.value.trim(), "Collection: " + f.method.value);
       if (f.method.value === "Delivery") m.push("Address: " + f.address.value.trim());
       if (f.note.value.trim()) m.push("Note: " + f.note.value.trim());
       m.push("", "Please confirm what is available and how to pay.");

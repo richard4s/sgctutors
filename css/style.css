@@ -5,9 +5,9 @@
 @font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
 
-/* Colours come from a school desk: biro blue, margin red, highlighter yellow. */
+/* Blue and red are taken from the SGC logo. */
 :root{
-  --blue:#1f36c7;--blue-deep:#16279a;--ink:#12163a;--soft:#4d5378;--red:#c8323c;--yellow:#ffd932;
+  --blue:#17378a;--blue-deep:#0e2563;--ink:#12163a;--soft:#4d5378;--red:#d3204a;--yellow:#ffd932;
   --paper:#fff;--wash:#f1f3fb;--rule:#d5daee;--green:#0b7a43;
   --display:Lexend,system-ui,sans-serif;--body:Atkinson,system-ui,sans-serif;
   --gut:clamp(1.15rem,4vw,3rem);--gap:clamp(3.5rem,8vw,6.5rem)
@@ -46,7 +46,7 @@ h1:focus{outline:none}
 .top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:1.5rem;min-height:4.5rem}
 .logo{display:flex;align-items:center;gap:.75rem;margin-right:auto;color:var(--ink);text-decoration:none;font:600 1rem/1.15 var(--display)}
-.logo b{background:var(--blue);color:#fff;padding:.55rem .6rem;border-radius:4px;font-weight:800;letter-spacing:.02em;border-left:5px solid var(--yellow)}
+.logo img{width:auto;height:3rem}
 .top nav{display:flex;gap:1.6rem}
 .top nav a{color:var(--ink);text-decoration:none;font:500 1rem var(--display);padding:.6rem 0;border-bottom:3px solid transparent}
 .top nav a:hover{border-color:var(--rule)}.top nav a[aria-current]{border-color:var(--yellow)}
@@ -75,7 +75,7 @@ h1:focus{outline:none}
 
 /* Categories stand on a shelf */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.6rem 2rem;margin-bottom:2rem}
-.shelf{display:grid;grid-template-columns:repeat(5,1fr)}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr)}
 .shelf a{display:block;color:var(--soft);text-decoration:none;line-height:1.4;height:100%;padding-right:1rem}
 .shelf .stand{display:block;border-bottom:10px solid var(--ink);margin:0 -1rem 1rem 0;padding:0 12%}
 .shelf svg{transition:transform .2s;margin-bottom:-13%}
@@ -96,7 +96,12 @@ h1:focus{outline:none}
 .tile{border-radius:6px;background:#e7ebfb;overflow:hidden}
 .product .tile{margin-bottom:1rem;padding:1.4rem}
 .product .tile svg,.product .tile img{width:100%;height:11.5rem;object-fit:contain}
-.t-stationery{background:#fff4c2}.t-laptops{background:#e3e8f1}.t-accessories{background:#fbe3e1}.t-bags{background:#dcf1e7}
+.buy small{display:block;font:400 .88rem/1.3 var(--body);color:var(--soft)}
+.t-past-questions{background:#e3e8f1}.t-stationery{background:#fff4c2}.t-laptops{background:#e3e8f1}.t-accessories{background:#fbe3e1}.t-bags{background:#dcf1e7}
+.tile:has(.photo){background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.product .tile:has(.photo){padding:.8rem}
+.product .tile .photo{height:12.7rem}
+.credits li{padding:1rem 0;border-bottom:1px solid var(--rule)}
 .product p{color:var(--soft);line-height:1.4;margin:.25rem 0 .9rem}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:auto}
 .buy strong{font:650 1.15rem var(--display);font-variant-numeric:tabular-nums}
@@ -159,9 +164,29 @@ fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
 .fine{color:var(--soft);font-size:.98rem;margin-top:.9rem}
 .sent{background:#d9fdd3;border-radius:6px;padding:1rem;margin-top:1rem}
 
+/* Director, results and branches */
+.director{display:grid;grid-template-columns:minmax(0,24rem) 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.portrait{background:#dbe3f6;border-radius:8px;border-bottom:8px solid var(--red);overflow:hidden;padding:1.5rem 0 0}
+.portrait img{width:100%;height:auto}
+.director .role{color:var(--soft);font-size:1.15rem;margin:.4rem 0 1.4rem}
+.director p+p{margin-top:1rem}
+.success{background:var(--blue);color:#fff}
+.success .lede{color:#dfe4ff;margin:1rem 0 1.8rem;max-width:54ch}
+.success :focus-visible{outline-color:var(--yellow);box-shadow:none}
+.success .wrap{display:grid;grid-template-columns:auto 1fr;gap:1.5rem clamp(2rem,6vw,5rem);align-items:center}
+.figure{font:800 clamp(4rem,12vw,8.5rem)/1 var(--display);letter-spacing:-.05em;color:var(--yellow)}
+.unis{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin-bottom:1.8rem;font:600 1.05rem/1.6 var(--display)}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2.5rem 2rem;margin-top:2rem}
+.maps li{display:flex;flex-direction:column}
+.maps strong{font:600 1.2rem var(--display)}
+.maps iframe{width:100%;height:21rem;border:0;border-radius:8px;background:var(--wash);margin:1rem 0 .7rem}
+.maps a{margin-top:auto;align-self:flex-start;padding:.4rem 0}
+
 /* Footer and floating WhatsApp button */
 .foot{background:var(--ink);color:#c9cee8;padding-block:3rem 6.5rem}
-.foot .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1.4fr .7fr .8fr;gap:2rem}
+.foot .plate{display:block;width:11rem;height:auto;background:#fff;border-radius:6px;padding:.8rem;margin-bottom:1rem}
+.foot li+li{margin-top:1rem}.foot li strong{font-size:1rem;margin:0}
 .foot strong{display:block;font:600 1.1rem var(--display);color:#fff;margin-bottom:.5rem}
 .foot a{color:#fff;display:inline-flex;align-items:center;gap:.55rem;min-height:2.5rem;text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot svg{width:1.3rem;height:1.3rem}
@@ -170,24 +195,24 @@ fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
 .float:hover{background:#075c32}.float svg{width:2rem;height:2rem}
 
 @media(max-width:60rem){
+  .foot .wrap{grid-template-columns:1fr 1fr}
   .cover .wrap,.ruled .wrap,.order .wrap,.two{grid-template-columns:minmax(0,1fr)}
   .shelf{grid-template-columns:repeat(6,1fr);row-gap:2rem}
-  .shelf li{grid-column:span 2}.shelf li:nth-child(n+4){grid-column:span 3}
-  .shelf li:nth-child(n+4) .stand{padding-inline:24%}
+  .shelf li{grid-column:span 2}
 }
 @media(max-width:46rem){
   .burger{display:block}.top .wrap{gap:.75rem}
   .top nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);flex-direction:column;gap:0;padding:.5rem var(--gut) 1rem;border-bottom:1px solid var(--rule)}
   .top nav.open{display:flex}.top nav a{padding:.8rem 0;border-bottom-width:1px;border-color:var(--rule)}
   .foot .wrap{grid-template-columns:1fr}
+  .director,.success .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:24rem}
   .tools,.tools label{width:100%}.tools input,.tools select{width:100%}
   .cart-lines li{grid-template-columns:4.5rem 1fr auto;gap:.6rem .9rem}
   .cart-lines .what{grid-column:2/-1}.cart-lines .stepper{grid-column:2;justify-self:start}
 }
 @media(max-width:34rem){
-  .logo span{font-size:.88rem}
-  .shelf{grid-template-columns:1fr 1fr}.shelf li:nth-child(n){grid-column:auto}.shelf li:nth-child(n) .stand{padding-inline:14%}
-  .shelf li:last-child{grid-column:1/-1}.shelf li:last-child .stand{padding-inline:32%}
+  .logo span{font-size:.82rem}.logo img{height:2.6rem}
+  .shelf{grid-template-columns:1fr 1fr}.shelf li{grid-column:auto}.shelf .stand{padding-inline:14%}
   .grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

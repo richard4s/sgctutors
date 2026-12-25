@@ -1,7 +1,7 @@
 /* Built-in product drawings. Each returns an SVG for a 200 x 200 tile.
    Products with an "image" use their photo instead. */
 (function () {
-  var INK = "#12163a", YEL = "#ffd932", PAP = "#ffffff", RED = "#c8323c";
+  var INK = "#12163a", YEL = "#ffd932", PAP = "#ffffff", RED = "#d3204a";
   var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   function r(x, y, w, h, f, rx, extra) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + f + '" ' + (extra || "") + "/>"; }
   function rep(n, fn) { var s = ""; for (var i = 0; i < n; i++) s += fn(i); return s; }
@@ -11,7 +11,7 @@
       return r(56, 34, 96, 134, "#dfe3f2", 3) + rep(4, function (i) { return r(148, 40 + i * 32, 3, 26, "#c3c9e2"); }) +
         r(48, 30, 98, 134, c, 4) + r(48, 30, 13, 134, "rgba(0,0,0,.22)", 4) +
         r(70, 48, 66, 34, PAP, 2) +
-        '<text x="103" y="70" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="' + (String(label || "").length > 6 ? 12 : 14) + '" fill="' + INK + '">' + esc(label) + "</text>" +
+        '<text x="103" y="70" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="' + (String(label || "").length > 7 ? 10 : String(label || "").length > 6 ? 12 : 14) + '" fill="' + INK + '">' + esc(label) + "</text>" +
         '<circle cx="103" cy="122" r="21" fill="' + YEL + '"/><path d="M103 101v42M82 122h42" stroke="' + c + '" stroke-width="4"/>';
     },
     exercise: function (c) {
@@ -28,7 +28,7 @@
       return '<path d="M40 162V58l104 104z" fill="none" stroke="' + c + '" stroke-width="13" stroke-linejoin="round"/>' +
         '<path d="M62 78a50 50 0 0 1 100 0z" fill="' + YEL + '"/><path d="M92 78a20 20 0 0 1 40 0z" fill="#fff"/>' +
         rep(7, function (i) { return '<path d="M112 32v8" stroke="' + INK + '" stroke-width="2" transform="rotate(' + (-75 + i * 25) + ' 112 78)"/>'; }) +
-        '<g transform="rotate(24 150 90)">' + r(142, 92, 16, 82, "#1f36c7", 2) + rep(8, function (i) { return r(142, 98 + i * 9, i % 2 ? 5 : 8, 2, PAP); }) + "</g>";
+        '<g transform="rotate(24 150 90)">' + r(142, 92, 16, 82, "#17378a", 2) + rep(8, function (i) { return r(142, 98 + i * 9, i % 2 ? 5 : 8, 2, PAP); }) + "</g>";
     },
     highlighters: function () {
       return rep(4, function (i) {
@@ -73,8 +73,22 @@
   };
 
   window.SGC_ART = function (item) {
-    if (item.image) return '<img src="' + esc(item.image) + '" alt="" loading="lazy">';
-    var fn = draw[item.art] || draw.book;
-    return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + fn(item.color || "#1f36c7", item.label) + "</svg>";
+    if (item.image && item.crop) {
+      // The inner svg clips the photo to the crop area.
+      var c = item.crop.split(" ").map(Number), size = 'width="' + c[2] + '" height="' + c[3] + '"';
+      return '<svg class="photo" viewBox="0 0 ' + c[2] + " " + c[3] + '" aria-hidden="true" focusable="false"><svg ' + size + ' viewBox="' + c.join(" ") + '"><image href="' + esc(item.image) + '" data-art="' + esc(item.id) + '" width="960" height="720"/></svg></svg>';
+    }
+    if (item.image) return '<img class="photo" src="' + esc(item.image) + '" data-art="' + esc(item.id) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+    return drawing(item);
   };
+  function drawing(item) {
+    var fn = draw[item.art] || draw.book;
+    return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + fn(item.color || "#17378a", item.label) + "</svg>";
+  }
+  // If a photo cannot load, show the drawing instead.
+  document.addEventListener("error", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-art"); if (!id) return;
+    var item = window.SGC_PRODUCTS.filter(function (p) { return p.id === id; })[0];
+    (e.target.closest("svg.photo") || e.target).outerHTML = drawing(item);
+  }, true);
 })();
