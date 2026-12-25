@@ -243,6 +243,59 @@ fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
 .more{display:grid;grid-template-columns:1fr auto;gap:1.5rem 3rem;align-items:center}
 .more .lede{margin-top:.8rem}.more .stack{margin:0}.more .btn{width:100%}
 
+/* Application form and admin page */
+.closed{display:grid;gap:1rem;justify-items:start;padding:1.2rem;margin-bottom:2.5rem}
+.apply{max-width:52rem}
+.apply fieldset{border:0;border-top:3px solid var(--blue);margin:2.4rem 0 0;padding:1.4rem 0 0;min-width:0}
+.apply legend{float:left;width:100%;font-size:1.45rem;font-weight:650;margin-bottom:1.1rem}
+.apply legend+*{clear:both}
+.apply legend small{font:400 1rem var(--body);color:var(--soft)}
+.apply .fine,#consent-who{margin:0 0 .9rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5rem;align-items:end}
+.apply .short{max-width:22rem}
+.ticks{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem 1.5rem;margin-bottom:1.2rem}
+.ticks.one{grid-template-columns:1fr}
+.ticks label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;cursor:pointer}
+.ticks input{flex:none;width:1.4rem;height:1.4rem;margin:.1rem 0 0;accent-color:var(--blue)}
+.passport{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:start}
+.frame{display:grid;place-items:center;width:9rem;height:11.5rem;border:2px dashed #8d95bb;border-radius:6px;overflow:hidden;color:var(--soft);text-align:center;font-size:.98rem}
+.frame canvas,.frame img{width:100%;height:100%;object-fit:cover}
+.problem{color:#a3123a;font-weight:700;margin:1rem 0}
+.btn:disabled{background:#5c6385;cursor:not-allowed}
+.done{display:grid;gap:1rem;justify-items:start}
+.reference{font:700 clamp(1.8rem,6vw,3rem)/1.1 var(--display);color:var(--blue)}
+
+.admin h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.sign-in{max-width:27rem;margin-inline:auto}.sign-in h1{margin-bottom:1.4rem}
+.admin .controls{margin-top:1.6rem}.admin .tools .field{margin:0}.admin .tools input{min-width:17rem}
+.scroll{overflow-x:auto;margin-bottom:1.5rem}
+.apps{width:100%;border-collapse:collapse;text-align:left}
+.apps th{font:600 .95rem var(--display);color:var(--soft);padding:.6rem 1rem .6rem 0;border-bottom:2px solid var(--ink)}
+.apps td{padding:.9rem 1rem .9rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.apps td:nth-child(n+3){white-space:nowrap}
+.apps a{font-weight:700}.apps small{display:block;color:var(--soft)}
+.status{display:inline-block;padding:.1rem .65rem;border-radius:4px;background:var(--yellow);font-weight:700;white-space:nowrap}
+.s-in-review{background:#dfe4ff}.s-accepted{background:var(--green);color:#fff}.s-declined{background:#5c6385;color:#fff}
+#one{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.6rem clamp(1.5rem,4vw,3.5rem);align-items:start}
+#one .back{grid-column:1/-1;justify-self:start}
+.who{display:flex;gap:1.6rem;margin-bottom:1.6rem}.who .frame{flex:none;border-style:solid;border-color:var(--rule)}
+.who>div:last-child{min-width:0;overflow-wrap:anywhere}
+.facts{margin:0}.facts>div{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.6rem 0;border-top:1px solid var(--rule)}
+.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.remove{margin-top:1.4rem}.sure{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center}
+.btn.danger{background:#a3123a}.btn.danger:hover{background:#7d0b2b}
+@media(max-width:46rem){
+  .pair,.passport,#one{grid-template-columns:minmax(0,1fr)}
+  .ticks{grid-template-columns:1fr 1fr}
+  .facts>div{grid-template-columns:8.5rem 1fr}
+  .admin .tools input{min-width:0}
+}
+@media(max-width:26rem){.ticks{grid-template-columns:1fr}.who{flex-direction:column}}
+@media print{
+  .admin .top,.admin .back,.admin .side,.admin .stack{display:none}
+  .admin main{padding:0}.admin #one{display:block}.facts>div{padding:.35rem 0}
+}
+
 /* Footer and floating WhatsApp button */
 .foot{background:var(--ink);color:#c9cee8;padding-block:3rem 6.5rem}
 .foot .wrap{display:grid;grid-template-columns:1.2fr 1.4fr .7fr .8fr;gap:2rem}

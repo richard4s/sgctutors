@@ -33,5 +33,12 @@ window.SGC_CONFIG = {
   // on the About page. Example: ["University of Lagos", "University of Benin"]
   universities: [],
 
+  // Online applications (apply.html and admin.html) are kept in Supabase.
+  // Copy both from your Supabase project, see SUPABASE-SETUP.md.
+  // Use only the PUBLISHABLE key, which starts with "sb_publishable_".
+  // Never put a secret key here: everyone who visits the site can read this file.
+  supabaseUrl: "https://jehhhyxlhaoukzvintpk.supabase.co",
+  supabaseKey: "sb_publishable_XdYEVAu1YhJ4zuc4WsD_Vw_CIlLROQO",
+
   currency: "₦"
 };

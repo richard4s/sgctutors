@@ -20,3 +20,6 @@ To check it on a phone on the same Wi-Fi, run this in this folder, then open
 - `images/`: put product photos here, then add `image: "images/your-photo.jpg"` to the product.
 
 Refresh the browser after saving a file.
+
+## Online applications
+`apply.html` is the application form and `admin.html` is the admin's page. See `SUPABASE-SETUP.md` to turn them on.

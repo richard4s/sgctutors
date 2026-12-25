@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications | SGC admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img src="images/logo-mark.png" width="480" height="240" alt="SGC"><span>Super Global<br>Consult</span></a>
+  <button class="link" type="button" id="sign-out" hidden>Sign out</button>
+</div></header>
+
+<main id="main" class="wrap section">
+  <p class="sample" id="not-set-up" hidden>The database is not connected yet. Follow SUPABASE-SETUP.md, then add the project URL and publishable key to js/config.js.</p>
+
+  <form class="panel sign-in" id="sign-in" hidden>
+    <h1>Admin sign in</h1>
+    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="username" required></label>
+    <label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="problem" id="sign-in-problem" role="alert" hidden></p>
+    <button class="btn">Sign in</button>
+  </form>
+
+  <section id="list" hidden>
+    <h1 tabindex="-1">Applications</h1>
+    <div class="controls">
+      <div class="filters" id="statuses" role="group" aria-label="Show"></div>
+      <div class="tools"><label class="field"><span>Search</span><input type="search" id="find" placeholder="Name, phone or reference" autocomplete="off"></label></div>
+    </div>
+    <p class="meta" id="count" role="status"></p>
+    <div class="scroll"><table class="apps">
+      <thead><tr><th scope="col">Student</th><th scope="col">Programmes</th><th scope="col">Phone</th><th scope="col">Sent</th><th scope="col">Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <button class="btn" type="button" id="more" hidden>Show more</button>
+  </section>
+
+  <section id="one" hidden></section>
+  <p class="problem" id="problem" role="alert" hidden></p>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/database.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
