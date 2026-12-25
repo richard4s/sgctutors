@@ -9,7 +9,7 @@
   var price = function (p, q) { return (p.from ? "From " : "") + money(p.price * q) + (p.to ? " to " + money(p.to * q) : ""); };
   var byId = function (id) { return products.filter(function (p) { return p.id === id; })[0]; };
 
-  /* ---------- WhatsApp, Facebook and contact details ---------- */
+  /* ---------- WhatsApp, Facebook, YouTube and contact details ---------- */
   var waNumber = String(cfg.whatsappNumber || "").replace(/\D/g, "");
   function waLink(text) { return "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text); }
   function openWhatsApp(text) {
@@ -18,6 +18,7 @@
   }
   $$("[data-wa]").forEach(function (a) { a.href = waLink(a.getAttribute("data-wa")); });
   if (cfg.facebookUrl) $$("[data-fb]").forEach(function (a) { a.href = cfg.facebookUrl; });
+  if (cfg.youtubeUrl) $$("[data-yt]").forEach(function (a) { a.href = cfg.youtubeUrl; });
   var intl = function (n) { n = String(n).replace(/\D/g, ""); return "+" + (n.charAt(0) === "0" ? "234" + n.slice(1) : n); };
   var details = {
     whatsapp: waNumber && [["https://wa.me/" + waNumber, /^234\d{10}$/.test(waNumber) ? waNumber.replace(/^234(\d{3})(\d{3})(\d{4})$/, "0$1 $2 $3") : "+" + waNumber]],
@@ -55,6 +56,31 @@
     var licUrl = m ? "https://creativecommons.org/licenses/" + m[1].toLowerCase() + "/" + m[2] + "/" : "https://creativecommons.org/publicdomain/zero/1.0/";
     return "<li><strong>" + esc(p.name) + '</strong><p>Photo by ' + esc(p.credit[0]) + ', <a href="https://commons.wikimedia.org/wiki/File:' + esc(file) + '">Wikimedia Commons</a>, <a href="' + licUrl + '">' + esc(lic) + "</a>" + (p.crop ? ", cropped" : "") + "</p></li>";
   }).join("");
+
+  /* ---------- Library videos ---------- */
+  // Each video is a picture that links to YouTube. A click swaps in the player.
+  // YouTube refuses to play inside a page opened as a file, so there the link
+  // opens YouTube instead. On the live website the video plays in the page.
+  $$("[data-videos]").forEach(function (el) {
+    var type = el.getAttribute("data-videos"), short = type === "short";
+    el.innerHTML = (window.SGC_VIDEOS || []).filter(function (v) { return v.type === type; }).map(function (v) {
+      return '<li class="' + type + '"><a class="play" data-video="' + esc(v.id) + '" href="https://www.youtube.com/' + (short ? "shorts/" : "watch?v=") + esc(v.id) + '" target="_blank" rel="noopener" aria-label="Play ' + esc(v.title) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + esc(v.id) + (short ? "/oardefault.jpg" : "/sddefault.jpg") + '" alt="" loading="lazy"><i></i><span>' + esc(v.time) + "</span></a><h3>" + esc(v.title) + "</h3><p>" + esc(v.about) + "</p></li>";
+    }).join("");
+    el.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-video]");
+      if (!a || location.protocol === "file:" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      $$("iframe", document).forEach(function (f) { if (f.poster) f.replaceWith(f.poster); });
+      var f = document.createElement("iframe");
+      f.title = a.getAttribute("aria-label").replace("Play ", "");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-video") + "?autoplay=1&playsinline=1&rel=0";
+      f.poster = a;
+      a.replaceWith(f); f.focus();
+    });
+  });
 
   /* ---------- Mobile menu ---------- */
   var burger = $(".burger"), nav = $("#nav");

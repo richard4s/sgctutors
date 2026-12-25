@@ -10,6 +10,9 @@ window.SGC_CONFIG = {
   // Full link to your page. Example: "https://www.facebook.com/yourpage"
   facebookUrl: "https://www.facebook.com/share/191CmYKpUt/",
 
+  // Full link to your YouTube channel
+  youtubeUrl: "https://www.youtube.com/@mrbrightsgc",
+
   contactName: "Mr Bright",
   phone: "0805 651 2668",
   emails: ["sgctutors@gmail.com", "brightdeyoung7@gmail.com"],

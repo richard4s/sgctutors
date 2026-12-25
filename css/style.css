@@ -227,6 +227,22 @@ fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
 .maps iframe{width:100%;height:21rem;border:0;border-radius:8px;background:var(--wash);margin:1rem 0 .7rem}
 .maps a{margin-top:auto;align-self:flex-start;padding:.4rem 0}
 
+/* Library */
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem 1.5rem}
+.videos:has(.short){grid-template-columns:repeat(4,minmax(0,1fr))}
+.shorts{background:var(--wash)}
+.play,.videos iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;overflow:hidden;background:var(--ink);margin-bottom:1rem}
+.short .play,.short iframe{aspect-ratio:9/16}
+.play img{width:100%;height:100%;object-fit:cover}
+.play i{position:absolute;inset:0;margin:auto;width:4.25rem;height:4.25rem;border-radius:50%;background:var(--red);border:3px solid #fff;transition:transform .15s}
+.play i::before{content:"";position:absolute;inset:0;margin:auto;width:1.3rem;height:1.5rem;translate:.15rem 0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.play:hover i{transform:scale(1.1)}
+.play span{position:absolute;right:.6rem;bottom:.6rem;padding:.1rem .5rem;border-radius:4px;background:rgba(18,22,58,.88);color:#fff;font-size:.92rem;font-variant-numeric:tabular-nums}
+.lesson h3{font-size:1.3rem}
+.videos p{color:var(--soft);line-height:1.4;margin-top:.25rem}
+.more{display:grid;grid-template-columns:1fr auto;gap:1.5rem 3rem;align-items:center}
+.more .lede{margin-top:.8rem}.more .stack{margin:0}.more .btn{width:100%}
+
 /* Footer and floating WhatsApp button */
 .foot{background:var(--ink);color:#c9cee8;padding-block:3rem 6.5rem}
 .foot .wrap{display:grid;grid-template-columns:1.2fr 1.4fr .7fr .8fr;gap:2rem}
@@ -250,6 +266,8 @@ fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
   .top nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);flex-direction:column;gap:0;padding:.5rem var(--gut) 1rem;border-bottom:1px solid var(--rule)}
   .top nav.open{display:flex}.top nav a{padding:.8rem 0;border-bottom-width:1px;border-color:var(--rule)}
   .foot .wrap{grid-template-columns:1fr}
+  .more{grid-template-columns:minmax(0,1fr)}.videos:not(:has(.short)){grid-template-columns:minmax(0,1fr)}
+  .videos:has(.short){grid-template-columns:repeat(2,minmax(0,1fr))}
   .director,.success .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:24rem}
   .tools,.tools label{width:100%}.tools input,.tools select{width:100%}
   .cart-lines li{grid-template-columns:4.5rem 1fr auto;gap:.6rem .9rem}
