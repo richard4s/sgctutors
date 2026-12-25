@@ -14,6 +14,15 @@
         '<text x="103" y="70" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="' + (String(label || "").length > 7 ? 10 : String(label || "").length > 6 ? 12 : 14) + '" fill="' + INK + '">' + esc(label) + "</text>" +
         '<circle cx="103" cy="122" r="21" fill="' + YEL + '"/><path d="M103 101v42M82 122h42" stroke="' + c + '" stroke-width="4"/>';
     },
+    // Past question cover: exam name, "4 IN 1", subject group.
+    past: function (c, label, item) {
+      function t(y, size, fill, s) { return '<text x="109.5" y="' + y + '" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="' + size + '" fill="' + fill + '">' + esc(s) + "</text>"; }
+      return r(56, 20, 104, 166, "#dfe3f2", 3) + r(48, 14, 114, 166, PAP, 3, 'stroke="#c3c9e2" stroke-width="1.5"') +
+        r(48, 14, 9, 166, "rgba(0,0,0,.25)", 3) + r(57, 14, 105, 48, c) + r(57, 14, 105, 5, YEL) +
+        t(50, 28, PAP, label) + t(76, 9.5, INK, "PAST QUESTIONS") + t(88, 9.5, INK, "& ANSWERS") +
+        r(57, 97, 105, 36, YEL) + t(123, 22, INK, item.sub) +
+        r(57, 133, 105, 47, c) + t(154, 11.5, PAP, item.tag) + r(86, 163, 46, 3, YEL);
+    },
     exercise: function (c) {
       return rep(3, function (i) { return '<g transform="rotate(' + (-10 + i * 9) + ' 100 160)">' + r(52, 32, 96, 130, [YEL, RED, c][i], 4, 'stroke="' + PAP + '" stroke-width="2"') + "</g>"; }) +
         '<g transform="rotate(8 100 160)">' + r(72, 54, 62, 40, PAP, 2) + r(79, 64, 48, 2, "#aab2dc") + r(79, 74, 48, 2, "#aab2dc") + r(79, 84, 30, 2, "#aab2dc") + "</g>";
@@ -83,7 +92,7 @@
   };
   function drawing(item) {
     var fn = draw[item.art] || draw.book;
-    return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + fn(item.color || "#17378a", item.label) + "</svg>";
+    return '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + fn(item.color || "#17378a", item.label, item) + "</svg>";
   }
   // If a photo cannot load, show the drawing instead.
   document.addEventListener("error", function (e) {

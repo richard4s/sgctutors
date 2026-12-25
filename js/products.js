@@ -8,6 +8,7 @@
      sample   : true marks an example item. Take it out once the item
                 and its price are real.
      art      : a built-in drawing (see js/art.js), used until you add a photo
+     sub, tag : the two extra lines on a "past" drawing (past question cover)
      image    : optional photo, e.g. image: "images/physics-book.jpg"
      crop     : optional part of the photo to show: "left top width height"
      credit   : [photographer, licence] for photos from Wikimedia Commons.
@@ -17,7 +18,7 @@
 ------------------------------------------------------------------- */
 window.SGC_CATEGORIES = [
   { id: "books",       name: "Books",       blurb: "Textbooks for secondary subjects", art: "book", color: "#d3204a", label: "MATHS" },
-  { id: "past-questions", name: "Past questions", blurb: "JAMB, WAEC, BECE and Post UTME", art: "book", color: "#17378a", label: "JAMB" },
+  { id: "past-questions", name: "Past questions", blurb: "JAMB, WAEC, BECE and Post UTME", art: "past", color: "#17378a", label: "JAMB", sub: "4 IN 1", tag: "UTME" },
   { id: "stationery",  name: "Stationery",  blurb: "Pens, paper and exercise books",          art: "pens", color: "#17378a" },
   { id: "laptops",     name: "Laptops",     blurb: "For classwork, research and typing",      art: "laptop", color: "#17378a" },
   { id: "accessories", name: "Accessories", blurb: "Calculators, drives and headsets",        art: "calculator", color: "#12163a" },
@@ -35,13 +36,13 @@ window.SGC_PRODUCTS = [
   { id: "tb8", category: "books", name: "Comprehensive Commerce", detail: "Textbook", price: 4500, art: "book", color: "#0f7a5a", label: "COMMERCE" },
   { id: "tb9", category: "books", name: "All Inclusive Physics", detail: "Textbook", price: 7500, art: "book", color: "#12163a", label: "PHYSICS" },
 
-  { id: "pq1", category: "past-questions", name: "JAMB 4 in 1 Past Questions, Engineering", detail: "Updated edition", price: 6000, art: "book", color: "#17378a", label: "JAMB" },
-  { id: "pq2", category: "past-questions", name: "JAMB 4 in 1 Past Questions, Medical", detail: "Updated edition", price: 6000, art: "book", color: "#0f7a5a", label: "JAMB" },
-  { id: "pq3", category: "past-questions", name: "JAMB 4 in 1 Past Questions, Commercial", detail: "Updated edition", price: 6000, art: "book", color: "#8a5a00", label: "JAMB" },
-  { id: "pq4", category: "past-questions", name: "WAEC 12 in 1 Past Questions", detail: "Twelve in one book", price: 12000, art: "book", color: "#d3204a", label: "WAEC", featured: true },
-  { id: "pq5", category: "past-questions", name: "WAEC 14 in 1 Past Questions", detail: "Fourteen in one book", price: 13000, art: "book", color: "#7a2f8f", label: "WAEC" },
-  { id: "pq6", category: "past-questions", name: "Akwa BECE JSS 3 Past Questions", detail: "Updated edition", price: 6000, art: "book", color: "#12163a", label: "BECE" },
-  { id: "pq7", category: "past-questions", name: "Post UTME Past Questions, all universities", detail: "Name the university in your order note", price: 4500, art: "book", color: "#17378a", label: "P. UTME", from: true },
+  { id: "pq1", category: "past-questions", name: "JAMB 4 in 1 Past Questions, Engineering", detail: "Use of English, Physics, Chemistry, Mathematics", price: 6000, art: "book", color: "#17378a", label: "JAMB", image: "images/jamb-4-in-1.jpg" },
+  { id: "pq2", category: "past-questions", name: "JAMB 4 in 1 Past Questions, Medical", detail: "Updated edition", price: 6000, art: "past", color: "#0f7a5a", label: "JAMB", sub: "4 IN 1", tag: "MEDICAL" },
+  { id: "pq3", category: "past-questions", name: "JAMB 4 in 1 Past Questions, Commercial", detail: "Updated edition", price: 6000, art: "past", color: "#8a5a00", label: "JAMB", sub: "4 IN 1", tag: "COMMERCIAL" },
+  { id: "pq4", category: "past-questions", name: "WAEC 12 in 1 Past Questions", detail: "For WAEC, NECO and GCE", price: 12000, art: "book", color: "#d3204a", label: "WAEC", featured: true, image: "images/waec-12-in-1.jpg" },
+  { id: "pq5", category: "past-questions", name: "WAEC 14 in 1 Past Questions", detail: "Fourteen in one book", price: 13000, art: "past", color: "#7a2f8f", label: "WAEC", sub: "14 IN 1", tag: "SSCE" },
+  { id: "pq6", category: "past-questions", name: "Akwa BECE JSS 3 Past Questions", detail: "Updated edition", price: 6000, art: "past", color: "#12163a", label: "BECE", sub: "JSS 3", tag: "UPDATED" },
+  { id: "pq7", category: "past-questions", name: "Post UTME Past Questions, all universities", detail: "Unilorin cover shown. Name your university in the order note", price: 4500, art: "book", color: "#17378a", label: "P. UTME", from: true, image: "images/post-utme-unilorin.jpg" },
 
   { id: "s1", category: "stationery", name: "Exercise books, pack of 12", detail: "60 leaves, assorted colours", price: 4800, sample: true, art: "exercise", color: "#17378a", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Notebooks-rainbow.jpg/500px-Notebooks-rainbow.jpg", credit: ["utroja0", "CC0"] },
   { id: "s2", category: "stationery", name: "Ballpoint pens, pack of 10", detail: "Blue ink, medium point", price: 1500, sample: true, art: "pens", color: "#17378a", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Blue_Ballpoint_Pen.jpg/500px-Blue_Ballpoint_Pen.jpg", credit: ["ChanakaW", "CC BY 3.0"] },
