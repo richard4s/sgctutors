@@ -296,7 +296,8 @@ fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
   .admin main{padding:0}.admin #one{display:block}.facts>div{padding:.35rem 0}
 }
 
-/* Footer and floating WhatsApp button */
+/* Footer and floating WhatsApp button. The button sits above the Netlify badge
+   in the bottom right corner. Without the badge, .float bottom can go back to 1rem. */
 .foot{background:var(--ink);color:#c9cee8;padding-block:3rem 6.5rem}
 .foot .wrap{display:grid;grid-template-columns:1.2fr 1.4fr .7fr .8fr;gap:2rem}
 .foot .plate{display:block;width:11rem;height:auto;background:#fff;border-radius:6px;padding:.8rem;margin-bottom:1rem}
@@ -305,7 +306,7 @@ fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
 .foot a{color:#fff;display:inline-flex;align-items:center;gap:.55rem;min-height:2.5rem;text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot svg{width:1.3rem;height:1.3rem}
 .foot :focus-visible{outline-color:var(--yellow);box-shadow:none}
-.float{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:50;display:grid;place-items:center;width:3.75rem;height:3.75rem;border-radius:50%;background:var(--green);color:#fff;border:3px solid #fff;box-shadow:0 3px 12px rgba(18,22,58,.35)}
+.float{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(5rem + env(safe-area-inset-bottom));z-index:50;display:grid;place-items:center;width:3.75rem;height:3.75rem;border-radius:50%;background:var(--green);color:#fff;border:3px solid #fff;box-shadow:0 3px 12px rgba(18,22,58,.35)}
 .float:hover{background:#075c32}.float svg{width:2rem;height:2rem}
 
 @media(max-width:60rem){
