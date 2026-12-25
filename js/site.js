@@ -5,7 +5,8 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var money = function (n) { return cfg.currency + Number(n).toLocaleString("en-US"); };
-  var price = function (p, n) { return (p.from ? "From " : "") + money(n); };
+  // Price of q items: "₦500", "From ₦500" or, for a range, "₦500 to ₦900".
+  var price = function (p, q) { return (p.from ? "From " : "") + money(p.price * q) + (p.to ? " to " + money(p.to * q) : ""); };
   var byId = function (id) { return products.filter(function (p) { return p.id === id; })[0]; };
 
   /* ---------- WhatsApp, Facebook and contact details ---------- */
@@ -75,8 +76,8 @@
   }
   function save(c) { memory = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} refresh(); }
   function lines() { var c = read(); return Object.keys(c).map(function (id) { return { p: byId(id), q: c[id] }; }); }
-  // True when a price in the cart may change: "from" prices and samples.
-  function notFinal(ls) { return ls.some(function (l) { return l.p.from || l.p.sample; }); }
+  // True when a price in the cart may change: "from" prices, ranges and samples.
+  function notFinal(ls) { return ls.some(function (l) { return l.p.from || l.p.to || l.p.sample; }); }
   function total() { return lines().reduce(function (s, l) { return s + l.p.price * l.q; }, 0); }
 
   function stepper(p, q) {
@@ -90,7 +91,7 @@
   }
   function card(p) {
     return '<li class="product"><div class="tile t-' + p.category + '">' + art(p) + '</div><h3>' + esc(p.name) + '</h3><p>' + esc(p.detail) +
-      '</p><div class="buy"><strong>' + price(p, p.price) + (p.sample ? "<small>Sample price</small>" : "") + '</strong><div data-action="' + p.id + '">' + action(p) + "</div></div></li>";
+      '</p><div class="buy"><strong>' + price(p, 1) + (p.sample ? "<small>Sample price</small>" : "") + '</strong><div data-action="' + p.id + '">' + action(p) + "</div></div></li>";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-add],[data-step],[data-remove]"); if (!b) return;
@@ -160,7 +161,7 @@
     var ls = lines();
     $("#cart-full").hidden = !ls.length; $("#cart-empty").hidden = !!ls.length;
     box.innerHTML = ls.map(function (l) {
-      return '<li><div class="tile t-' + l.p.category + '">' + art(l.p) + '</div><div class="what"><h3>' + esc(l.p.name) + "</h3><p>" + price(l.p, l.p.price) + " each" + (l.p.sample ? " (sample price)" : "") + '</p><button type="button" class="link" data-remove="' + l.p.id + '" aria-label="Remove ' + esc(l.p.name) + '">Remove</button></div>' + stepper(l.p, l.q) + "<strong>" + price(l.p, l.p.price * l.q) + "</strong></li>";
+      return '<li><div class="tile t-' + l.p.category + '">' + art(l.p) + '</div><div class="what"><h3>' + esc(l.p.name) + "</h3><p>" + price(l.p, 1) + " each" + (l.p.sample ? " (sample price)" : "") + '</p><button type="button" class="link" data-remove="' + l.p.id + '" aria-label="Remove ' + esc(l.p.name) + '">Remove</button></div>' + stepper(l.p, l.q) + "<strong>" + price(l.p, l.q) + "</strong></li>";
     }).join("");
     $("#cart-total").textContent = (notFinal(ls) ? "From " : "") + money(total());
     $("#cart-note").hidden = !notFinal(ls);
@@ -176,7 +177,7 @@
     checkout.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = checkout.elements, m = ["Hello Super Global Consult (SGC), I would like to place this order:", ""];
-      lines().forEach(function (l, i) { m.push((i + 1) + ". " + l.p.name + " x " + l.q + " = " + (l.p.from ? "from " : "") + money(l.p.price * l.q) + (l.p.sample ? " (sample price)" : "")); });
+      lines().forEach(function (l, i) { m.push((i + 1) + ". " + l.p.name + " x " + l.q + " = " + price(l.p, l.q).replace("From", "from") + (l.p.sample ? " (sample price)" : "")); });
       m.push("", "*Total: " + (notFinal(lines()) ? "from " + money(total()) + ", final price to be confirmed" : money(total())) + "*", "", "Name: " + f.name.value.trim(), "Collection: " + f.method.value);
       if (f.method.value === "Delivery") m.push("Address: " + f.address.value.trim());
       if (f.note.value.trim()) m.push("Note: " + f.note.value.trim());
